@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BengalConnect</title>
+  <meta name="description" content="Discover verified local businesses, traditional artisans, healthcare, tourism, sweets, and services across all 23 districts of West Bengal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement / Emergency Bar -->
+  <div class="top-banner">
+    <div class="wrap top-banner-in">
+      <span class="live-pill">LIVE</span>
+      <span>West Bengal Hyperlocal Business & Services Directory — Covering all <strong>23 Districts</strong></span>
+      <div class="top-banner-links">
+        <button id="topEmergencyBtn" class="top-link-btn" title="View Emergency Helplines">🚨 WB Emergency: 112</button>
+        <span class="top-divider">|</span>
+        <button id="topDistrictsBtn" class="top-link-btn">🗺️ 23 Districts Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="nav-header">
+    <div class="wrap nav-in">
+      <div class="nav-brand">
+        <a href="#" class="brand-link" id="brandHome">
+          <div class="brand-icon">🏛️</div>
+          <div>
+            <div class="brand-title">Bengal<span>Connect</span></div>
+            <div class="brand-sub"></div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Header Center / District Quick Select -->
+      <div class="nav-center">
+        <div class="nav-district-select-wrap">
+          <span class="nav-pin-icon"></span>
+          <select id="navDistrictSelect" aria-label="Select District">
+            <option value="">All 23 Districts of West Bengal</option>
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Header Action Controls -->
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button id="favModalBtn" class="btn ghost-btn fav-nav-btn" title="Saved Businesses">
+          <span class="fav-icon">❤️</span>
+          <span class="btn-text">Saved</span>
+          <span id="favNavBadge" class="fav-badge">0</span>
+        </button>
+        <button id="addBizBtn" class="btn primary-btn add-btn">
+          <span>+ Add Business</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-backdrop" style="background-image: url('wb_banner.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Hyperlocal Directory Across North & South Bengal</span>
+      </div>
+      <h1 class="hero-title">Find the Best Local Businesses in <span>West Bengal</span></h1>
+      <p class="hero-subtitle">
+        পশ্চিমবঙ্গের ২৩টি জেলার সেরা মিষ্টির দোকান, ঐতিহ্যবাহী হস্তশিল্প, পর্যটন, চিকিৎসক, এবং পরিষেবা অন্বেষণ করুন।
+      </p>
+
+      <!-- Hero Search Bar -->
+      <div class="hero-search-box">
+        <div class="search-input-group">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Search by name, item (e.g. Darjeeling tea, Terracotta, Sweets, Doctor)..." autocomplete="off" aria-label="Search businesses">
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search" style="display:none;">&times;</button>
+        </div>
+        <div class="search-district-group">
+          <span class="map-icon">📍</span>
+          <select id="heroDistrictSelect" aria-label="District Filter">
+            <option value="">All Districts (23)</option>
+            <!-- Injected by JS -->
+          </select>
+        </div>
+        <button id="heroSearchBtn" class="search-submit-btn">Search</button>
+      </div>
+
+      <!-- Quick Search Suggestions / Popular Tags -->
+      <div class="hero-tags">
+        <span class="tags-label">Trending:</span>
+        <button class="tag-pill" data-search="Sweets">🍰 Bengal Sweets & Mishti</button>
+        <button class="tag-pill" data-search="Tea">🍵 Darjeeling Tea</button>
+        <button class="tag-pill" data-search="Handloom">🧵 Handloom & Silk</button>
+        <button class="tag-pill" data-search="Terracotta">🏺 Terracotta & Dokra</button>
+        <button class="tag-pill" data-search="Resort">🌿 Eco Stays & Tours</button>
+        <button class="tag-pill" data-search="Books">📚 College Street Books</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Statistics Counter Strip -->
+  <section class="stats-strip">
+    <div class="wrap stats-grid">
+      <div class="stat-card">
+        <span class="stat-num">23</span>
+        <span class="stat-lbl">Districts Represented</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statBizCount">60+</span>
+        <span class="stat-lbl">Curated Real Businesses</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5</span>
+        <span class="stat-lbl">Divisions (Presidency to Dooars)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">100%</span>
+        <span class="stat-lbl">Verified Contacts & Directions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory Section -->
+  <main class="wrap main-layout">
+    
+    <!-- Division Selection Tabs -->
+    <div class="division-tabs-bar">
+      <span class="division-title">Divisions:</span>
+      <div class="division-tabs" id="divisionTabs">
+        <button class="div-tab active" data-div="all">All Bengal</button>
+        <button class="div-tab" data-div="Presidency">Presidency</button>
+        <button class="div-tab" data-div="Burdwan">Burdwan</button>
+        <button class="div-tab" data-div="Medinipur">Medinipur</button>
+        <button class="div-tab" data-div="Malda">Malda</button>
+        <button class="div-tab" data-div="Jalpaiguri">Jalpaiguri (North Bengal)</button>
+      </div>
+    </div>
+
+    <!-- District Quick Scrolling Chips Bar -->
+    <div class="district-chips-container">
+      <div class="district-chips-scroll" id="districtChipsBar">
+        <!-- Injected via JavaScript with dynamic counts -->
+      </div>
+    </div>
+
+    <!-- Secondary Filter & Sorting Control Bar -->
+    <section class="filter-controls-card">
+      <div class="filter-controls-row">
+        
+        <!-- Category Filter -->
+        <div class="control-field">
+          <label for="categoryFilter" class="field-label">Category</label>
+          <select id="categoryFilter" class="form-select">
+            <option value="">All Categories</option>
+            <!-- Injected by JS -->
+          </select>
+        </div>
+
+        <!-- District Filter -->
+        <div class="control-field">
+          <label for="districtFilter" class="field-label">District</label>
+          <select id="districtFilter" class="form-select">
+            <option value="">All 23 Districts</option>
+            <!-- Injected by JS -->
+          </select>
+        </div>
+
+        <!-- Price Range -->
+        <div class="control-field">
+          <label for="priceFilter" class="field-label">Price Range</label>
+          <select id="priceFilter" class="form-select">
+            <option value="">Any Price</option>
+            <option value="₹">₹ (Budget-Friendly)</option>
+            <option value="₹₹">₹₹ (Moderate)</option>
+            <option value="₹₹₹">₹₹₹ (Premium / Heritage)</option>
+          </select>
+        </div>
+
+        <!-- Sorting -->
+        <div class="control-field">
+          <label for="sortFilter" class="field-label">Sort By</label>
+          <select id="sortFilter" class="form-select">
+            <option value="rating">Top Rated (Highest ★)</option>
+            <option value="reviews">Most Reviewed</option>
+            <option value="name">Name (A to Z)</option>
+            <option value="district">By District Name</option>
+            <option value="new">Recently Added</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Toggle Checkboxes & Reset -->
+      <div class="filter-toggles-row">
+        <div class="checkbox-group">
+          <label class="toggle-chip">
+            <input type="checkbox" id="openNowCheckbox">
+            <span class="chip-status-dot open"></span>
+            <span>Open Now</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="verifiedCheckbox">
+            <span>🛡️ Verified Partners</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="topRatedCheckbox">
+            <span>⭐ 4.5+ Rating</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="favoritesCheckbox">
+            <span>❤️ My Favorites</span>
+          </label>
+        </div>
+
+        <button id="resetFiltersBtn" class="reset-filters-btn" title="Reset all search and filters">
+          <span>🔄 Reset Filters</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Status Bar -->
+    <div class="results-header">
+      <div class="results-info">
+        <h2 id="resultsHeading" class="results-title">All Businesses</h2>
+        <span id="resultsCountPill" class="count-pill">Loading...</span>
+      </div>
+      <div class="view-mode-toggle" id="viewModeToggle">
+        <button id="viewGridBtn" class="view-btn active" title="Grid View">🔲 Grid</button>
+        <button id="viewCompactBtn" class="view-btn" title="Compact List View">📄 List</button>
+      </div>
+    </div>
+
+    <!-- Active Filter Tags Display -->
+    <div id="activeTagsContainer" class="active-tags-row"></div>
+
+    <!-- Main Business Cards Grid -->
+    <div id="businessGrid" class="business-grid" role="region" aria-live="polite">
+      <!-- Dynamically populated cards -->
+    </div>
+
+    <!-- Empty State Container -->
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <div class="empty-icon">🔍</div>
+      <h3>No matching businesses found</h3>
+      <p>We couldn't find any listings matching your search or filters. Try adjusting your district, category, or clear search queries.</p>
+      <button id="emptyResetBtn" class="btn primary-btn">Reset All Filters</button>
+    </div>
+
+  </main>
+
+  <!-- District Explorer Showcase Drawer / Modal -->
+  <dialog id="districtGuideModal" class="app-modal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">🗺️ All 23 Districts of West Bengal</h2>
+          <p class="modal-subtitle">Administrative Divisions, District Headquarters & Iconic Specialties</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="districtGuideModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="district-guide-search">
+          <input type="text" id="districtGuideFilter" placeholder="Filter districts by name or specialty..." class="form-input">
+        </div>
+        <div class="district-guide-grid" id="districtGuideGrid">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Emergency Helplines Modal -->
+  <dialog id="emergencyModal" class="app-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">🚨 West Bengal Emergency Helplines</h2>
+          <p class="modal-subtitle">Official state and central public assistance contacts</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="emergencyModal">&times;</button>
+      </div>
+      <div class="modal-body emergency-list">
+        <div class="emergency-item">
+          <div class="em-icon">🆘</div>
+          <div class="em-details">
+            <strong>National Emergency (All in One)</strong>
+            <span>Police, Fire, Ambulance</span>
+          </div>
+          <a href="tel:112" class="em-btn">Call 112</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">👮</div>
+          <div class="em-details">
+            <strong>West Bengal Police Control</strong>
+            <span>Immediate police dispatch</span>
+          </div>
+          <a href="tel:100" class="em-btn">Call 100</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">🚑</div>
+          <div class="em-details">
+            <strong>Ambulance & Medical Emergency</strong>
+            <span>Health department network</span>
+          </div>
+          <a href="tel:102" class="em-btn">Call 102 / 108</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">🚒</div>
+          <div class="em-details">
+            <strong>Fire Brigade & Rescue</strong>
+            <span>WB Fire & Emergency Services</span>
+          </div>
+          <a href="tel:101" class="em-btn">Call 101</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">👩</div>
+          <div class="em-details">
+            <strong>State Women Helpline</strong>
+            <span>24x7 toll-free support</span>
+          </div>
+          <a href="tel:1090" class="em-btn">Call 1090</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">👶</div>
+          <div class="em-details">
+            <strong>Childline India</strong>
+            <span>Child care and protection</span>
+          </div>
+          <a href="tel:1098" class="em-btn">Call 1098</a>
+        </div>
+        <div class="emergency-item">
+          <div class="em-icon">⛈️</div>
+          <div class="em-details">
+            <strong>Disaster Management Control</strong>
+            <span>Cyclone, flood, extreme weather</span>
+          </div>
+          <a href="tel:1070" class="em-btn">Call 1070</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Saved / Bookmarked Businesses Modal -->
+  <dialog id="savedBusinessesModal" class="app-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">❤️ Saved Bookmarks</h2>
+          <p class="modal-subtitle">Your shortlisted places across West Bengal</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="savedBusinessesModal">&times;</button>
+      </div>
+      <div class="modal-body" id="savedBusinessesList">
+        <!-- Dynamically injected -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Business Detail Modal -->
+  <dialog id="businessDetailModal" class="app-modal">
+    <div class="modal-box modal-lg" id="detailModalBox">
+      <!-- Injected by JS on click -->
+    </div>
+  </dialog>
+
+  <!-- Add Business Modal -->
+  <dialog id="addBusinessModal" class="app-modal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">➕ Register a Business in West Bengal</h2>
+          <p class="modal-subtitle">Add your store, clinic, clinic, workshop, or service to the state directory</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="addBusinessModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addBusinessForm" class="add-form" novalidate>
+          
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="addName">Business Name (English) *</label>
+              <input type="text" id="addName" name="name" required placeholder="e.g. Maa Tara Sweets & Snacks" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="addBengaliName">Bengali Name (ঐচ্ছিক)</label>
+              <input type="text" id="addBengaliName" name="bengaliName" placeholder="e.g. মা তারা মিষ্টান্ন ভাণ্ডার" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="addCategory">Category *</label>
+              <select id="addCategory" name="category" required class="form-select">
+                <option value="">Select Category</option>
+                <option value="Dining & Sweets">🍽️ Dining & Sweets (মিষ্টি ও রেস্তোরাঁ)</option>
+                <option value="Handloom & Crafts">🧵 Handloom & Crafts (তাঁত ও হস্তশিল্প)</option>
+                <option value="Health & Diagnostics">🩺 Health & Diagnostics (স্বাস্থ্য ও সেবা)</option>
+                <option value="Tourism & Stays">🏨 Tourism & Stays (ভ্রমণ ও হোটেল)</option>
+                <option value="Education & Books">📚 Education & Books (শিক্ষা ও বই)</option>
+                <option value="Automobile & Tech">🔧 Automobile & Tech (গাড়ি ও প্রযুক্তি)</option>
+                <option value="Retail & Shopping">🛍️ Retail & Shopping (কেনাকাটা ও বাজার)</option>
+                <option value="Culture & Art">🎭 Culture & Art (শিল্প ও সংস্কৃতি)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="addDistrict">District of West Bengal *</label>
+              <select id="addDistrict" name="district" required class="form-select">
+                <option value="">Select District (All 23 Districts)</option>
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="addArea">Locality / Area / Town *</label>
+              <input type="text" id="addArea" name="area" required placeholder="e.g. College Street / Bolpur / Gariahat" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="addPincode">PIN Code (6 digits) *</label>
+              <input type="text" id="addPincode" name="pincode" pattern="[7][0-4][0-9]{4}" maxlength="6" required placeholder="e.g. 700073" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="addAddress">Full Street Address *</label>
+            <input type="text" id="addAddress" name="address" required placeholder="e.g. 42/1 Bidhan Sarani, Near Town Hall" class="form-input">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="addPhone">Phone Number (10 digits) *</label>
+              <input type="tel" id="addPhone" name="phone" required placeholder="e.g. 9830012345" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="addWhatsapp">WhatsApp Number (Optional)</label>
+              <input type="tel" id="addWhatsapp" name="whatsapp" placeholder="e.g. 9830012345" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="addOpen">Opening Time</label>
+              <input type="time" id="addOpen" name="open" value="09:00" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="addClose">Closing Time</label>
+              <input type="time" id="addClose" name="close" value="21:00" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="addPrice">Price Tier</label>
+              <select id="addPrice" name="priceRange" class="form-select">
+                <option value="₹">₹ (Budget Friendly)</option>
+                <option value="₹₹" selected>₹₹ (Moderate)</option>
+                <option value="₹₹₹">₹₹₹ (Premium / Heritage)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Amenities & Highlights (Select all that apply)</label>
+            <div class="amenities-checkbox-grid">
+              <label><input type="checkbox" name="amenity" value="UPI Accepted" checked> 📱 UPI / QR</label>
+              <label><input type="checkbox" name="amenity" value="Air Conditioned"> ❄️ AC</label>
+              <label><input type="checkbox" name="amenity" value="Card Payment"> 💳 Cards</label>
+              <label><input type="checkbox" name="amenity" value="Home Delivery"> 🛵 Delivery</label>
+              <label><input type="checkbox" name="amenity" value="Free Parking"> 🚗 Parking</label>
+              <label><input type="checkbox" name="amenity" value="Wheelchair Accessible"> ♿ Wheelchair</label>
+              <label><input type="checkbox" name="amenity" value="Wi-Fi"> 📶 Wi-Fi</label>
+              <label><input type="checkbox" name="amenity" value="GI Tag Certified"> 🏅 GI Tag</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="addDesc">Brief Description & Specialties *</label>
+            <textarea id="addDesc" name="desc" rows="3" required placeholder="Describe what makes this business notable, specialties, traditional history, or popular services..." class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn ghost-btn" data-close-modal="addBusinessModal">Cancel</button>
+            <button type="submit" class="btn primary-btn submit-btn">Submit & Publish Listing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="wrap footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-title">Bengal<span>Connect</span></div>
+          <p class="footer-desc">
+            West Bengal's premier open community directory celebrating local commerce, GI-tagged crafts, iconic culinary institutions, healthcare, and services across all 23 districts.
+          </p>
+          <div class="footer-badges">
+            <span class="f-badge">🏛️ Paschimbanga Hyperlocal</span>
+            <span class="f-badge">🟢 100% Free & Open</span>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Administrative Divisions</h4>
+          <ul>
+            <li><button class="footer-link-btn" data-filter-div="Presidency">Presidency Division</button></li>
+            <li><button class="footer-link-btn" data-filter-div="Burdwan">Burdwan Division</button></li>
+            <li><button class="footer-link-btn" data-filter-div="Medinipur">Medinipur Division</button></li>
+            <li><button class="footer-link-btn" data-filter-div="Malda">Malda Division</button></li>
+            <li><button class="footer-link-btn" data-filter-div="Jalpaiguri">Jalpaiguri Division (North Bengal)</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Specialties</h4>
+          <ul>
+            <li><button class="footer-link-btn" data-filter-search="Darjeeling Tea">Darjeeling Tea & Cafes</button></li>
+            <li><button class="footer-link-btn" data-filter-search="Terracotta">Bishnupur Terracotta</button></li>
+            <li><button class="footer-link-btn" data-filter-search="Sitabhog">Burdwan Sitabhog & Mihidana</button></li>
+            <li><button class="footer-link-btn" data-filter-search="Baluchari">Baluchari & Swarnachari</button></li>
+            <li><button class="footer-link-btn" data-filter-search="Sundarban">Sundarbans Eco Stays</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Emergency & Support</h4>
+          <ul>
+            <li><button class="footer-link-btn" id="footerEmergencyBtn">West Bengal Emergency 112</button></li>
+            <li><button class="footer-link-btn" id="footerDistrictsBtn">View All 23 Districts Guide</button></li>
+            <li><button class="footer-link-btn" id="footerAddBtn">Register Your Business</button></li>
+            <li><button class="footer-link-btn" id="resetDataBtn">Restore Default Data</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 <strong>BengalConnect</strong>. Built with semantic HTML5, modern CSS3 & vanilla JavaScript. Honoring the diversity and heritage of West Bengal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
